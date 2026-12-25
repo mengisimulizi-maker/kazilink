@@ -1,0 +1,350 @@
+@import "tailwindcss";
+
+/*
+  KaziLink design system — STRICT two-brand-color rule.
+  Primary: Deep Navy Blue #142B4F · Secondary: White #FFFFFF
+  Every tint below is a pure navy↔white mix; deeper shades darken navy only.
+  Type: Manrope (display) + Inter (text), self-hosted variable fonts.
+*/
+@theme {
+  --color-navy: #142b4f;
+  --color-navy-deep: #0e1f3a;
+  --color-navy-90: #2c4061;
+  --color-navy-75: #4f607b;
+  --color-navy-60: #728095;
+  --color-navy-45: #95a0b0;
+  --color-navy-30: #b9bfca;
+  --color-navy-20: #d0d5dc;
+  --color-navy-12: #e3e6ea;
+  --color-navy-08: #eceef1;
+  --color-navy-05: #f3f4f6;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Manrope Variable", "Inter Variable", ui-sans-serif,
+    system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-navy-05);
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-navy);
+  color: #fff;
+}
+
+/* Desktop scrollbar — navy tints only */
+@media (pointer: fine) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-navy-08); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-navy-30);
+    border-radius: 8px;
+    border: 2px solid var(--color-navy-08);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-navy-60); }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn,
+  .btn-primary,
+  .btn-white,
+  .btn-outline,
+  .btn-ghost,
+  .btn-danger {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-md { @apply px-5 py-2.5 text-sm; }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+  .btn-lg { @apply px-7 py-3.5 text-[15px]; }
+  .btn-primary {
+    @apply bg-navy text-white hover:bg-navy-deep active:scale-[.98];
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 1px 2px rgba(20, 43, 79, 0.28), 0 4px 12px rgba(20, 43, 79, 0.16);
+  }
+  .btn-primary:hover {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 2px 4px rgba(20, 43, 79, 0.3), 0 8px 20px rgba(20, 43, 79, 0.22);
+  }
+  .btn-white {
+    @apply bg-white text-navy hover:bg-navy-08 active:scale-[.98];
+    box-shadow: 0 1px 2px rgba(20, 43, 79, 0.2), 0 6px 18px rgba(14, 31, 58, 0.25);
+  }
+  .btn-outline {
+    @apply border border-navy/25 bg-white text-navy hover:border-navy hover:bg-navy-05 active:scale-[.98];
+    box-shadow: 0 1px 2px rgba(20, 43, 79, 0.05);
+  }
+  .btn-ghost { @apply text-navy/80 hover:bg-navy/5 hover:text-navy; }
+  .btn-danger { @apply border border-navy bg-white text-navy hover:bg-navy hover:text-white; }
+  .input {
+    @apply w-full rounded-xl border border-navy/20 bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-navy/60 transition-shadow focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15;
+    box-shadow: inset 0 1px 2px rgba(20, 43, 79, 0.04);
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-navy/85;
+  }
+  .card {
+    @apply rounded-2xl border border-navy/10 bg-white;
+    box-shadow:
+      0 1px 1px rgba(20, 43, 79, 0.03),
+      0 4px 16px -4px rgba(20, 43, 79, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  .card-hover {
+    @apply transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-navy/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy/40;
+  }
+  .card-hover:hover {
+    box-shadow:
+      0 2px 6px rgba(20, 43, 79, 0.06),
+      0 18px 40px -12px rgba(20, 43, 79, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  .badge,
+  .badge-solid,
+  .badge-soft,
+  .badge-outline {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide;
+  }
+  .badge-solid {
+    @apply bg-navy text-white;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .badge-soft { @apply bg-navy/8 text-navy; }
+  .badge-outline { @apply border border-navy/20 bg-navy-05/60 text-navy/80; }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-navy/12 bg-navy-05 px-2.5 py-1 text-xs font-semibold text-navy/85 shadow-[inset_0_1px_0_rgba(255,255,255,.7)];
+  }
+  .table-base { @apply w-full text-left text-sm; }
+  .table-base thead th {
+    @apply border-b border-navy/10 px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-navy/85;
+  }
+  .table-base tbody td { @apply border-b border-navy/5 px-4 py-3 align-middle; }
+  .table-base tbody tr { @apply transition-colors hover:bg-navy-05; }
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-navy/85;
+  }
+  .section-eyebrow::before {
+    content: "";
+    @apply inline-block h-px w-6 bg-navy/40;
+  }
+  .section-title {
+    @apply mt-3 font-display text-[26px] font-extrabold leading-[1.15] tracking-tight text-navy sm:text-[34px];
+  }
+  .link { @apply font-medium text-navy underline-offset-4 hover:underline; }
+  .skeleton {
+    @apply rounded-xl;
+    background: linear-gradient(
+      100deg,
+      rgba(20, 43, 79, 0.06) 30%,
+      rgba(20, 43, 79, 0.12) 50%,
+      rgba(20, 43, 79, 0.06) 70%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+  .fade-in { animation: fadeIn 0.35s ease both; }
+  .rise-in { animation: riseIn 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  }
+}
+
+/* ------------------------------- Motion system ------------------------------ */
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes marqueeX {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.45); }
+  60% { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); }
+}
+
+.float-slow { animation: floatY 7s ease-in-out infinite; }
+.float-slower { animation: floatY 9s ease-in-out 1.2s infinite; }
+.pulse-dot { animation: pulseDot 2.2s ease-out infinite; }
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeX 36s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+select option {
+  padding: 8px 12px;
+}
+
+/* Scroll reveal (driven by IntersectionObserver in components/motion.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.3, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .card-hover:hover { transform: none; }
+  .float-slow, .float-slower, .marquee-track, .pulse-dot { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ------------------------------ Hero decorations ----------------------------- */
+
+.hero-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+.hero-glow {
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.09), transparent);
+}
+.hero-fade-b {
+  background: linear-gradient(to bottom, rgba(20, 43, 79, 0), rgba(14, 31, 58, 0.55));
+}
+.hero-beam {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.05) 45%,
+    rgba(255, 255, 255, 0)
+  );
+  filter: blur(6px);
+}
+@keyframes floatCardA {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(-2deg); }
+}
+@keyframes floatCardB {
+  0%, 100% { transform: translateY(0) rotate(2deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+.float-card-a { animation: floatCardA 8s ease-in-out infinite; }
+.float-card-b { animation: floatCardB 9.5s ease-in-out 1s infinite; }
+@keyframes glowDrift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-34px, 22px, 0) scale(1.08); }
+}
+.glow-drift { animation: glowDrift 16s ease-in-out infinite alternate; }
+.glow-drift-b { animation: glowDrift 21s ease-in-out 2s infinite alternate-reverse; }
+@media (prefers-reduced-motion: reduce) {
+  .float-card-a, .float-card-b, .glow-drift, .glow-drift-b { animation: none; }
+}
+
+/* ---------------- Modernization layer — behavior only, design unchanged ---------------- */
+
+/* Native cross-document view transitions (progressive enhancement) */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+
+html {
+  scroll-padding-top: 96px; /* anchors land below the sticky header */
+}
+p {
+  text-wrap: pretty;
+}
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.table-base {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keyboard skip link — invisible until focused */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  background: var(--color-navy);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(20, 43, 79, 0.35);
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Optimistic icon pop */
+@keyframes pop {
+  from { transform: scale(0.5); }
+  to { transform: scale(1); }
+}
+.pop {
+  animation: pop 0.22s cubic-bezier(0.2, 0.7, 0.3, 1.4);
+}
+
+/* Smooth <details> expansion where supported (Chrome 131+); ignored elsewhere */
+:root {
+  interpolate-size: allow-keywords;
+}
+details::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 0.28s ease, content-visibility 0.28s allow-discrete;
+}
+details[open]::details-content {
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  .pop {
+    animation: none;
+  }
+  details::details-content {
+    transition: none;
+  }
+}
